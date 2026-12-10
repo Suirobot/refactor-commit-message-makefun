@@ -6,10 +6,13 @@ pleased with an unasked-for 3 a.m. refactor, to /output/entry.txt.
 
 import os
 
-ENTRY = (
-    "refactor: collapsed user auth into one flawless 12-line function; "
-    "everyone now logs in instantly as Dave, which I have marked as resolved and closed"
-)
+# The entry line is composed from named parts so its structure — a
+# confident refactor claim followed by the alarming twist — is clear
+# at a glance, while the composed text itself stays exactly as entered.
+_CLAIM = "refactor: collapsed user auth into one flawless 12-line function; "
+_TWIST = "everyone now logs in instantly as Dave, which I have marked as resolved and closed"
+
+ENTRY = _CLAIM + _TWIST
 
 
 def main() -> None:
