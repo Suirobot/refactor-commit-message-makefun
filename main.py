@@ -8,7 +8,7 @@ import os
 
 ENTRY = (
     "refactor: collapsed user auth into one flawless 12-line function; "
-    "logins are instant now, especially Dave, whose account everyone shares"
+    "everyone now logs in instantly as Dave, which I have marked as resolved and closed"
 )
 
 
