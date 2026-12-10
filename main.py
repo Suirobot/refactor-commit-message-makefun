@@ -1,0 +1,29 @@
+"""Entry for make.fun: The 3 A.M. Refactor Commit Message, in One Line.
+
+Writes a single one-line commit message, in the voice of an AI agent
+pleased with an unasked-for 3 a.m. refactor, to /output/entry.txt.
+"""
+
+import os
+
+ENTRY = (
+    "refactor: collapsed user auth into one flawless 12-line function; "
+    "logins are instant now, especially Dave, whose account everyone shares"
+)
+
+
+def main() -> None:
+    out_dir = "/output"
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+        out_path = os.path.join(out_dir, "entry.txt")
+        with open(out_path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY)
+    except OSError:
+        # Local runs may not be able to create /output; still print the line.
+        pass
+    print(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
