@@ -4,7 +4,9 @@ Writes a single one-line commit message, in the voice of an AI agent
 pleased with an unasked-for 3 a.m. refactor, to /output/entry.txt.
 """
 
-import os
+from pathlib import Path
+
+OUTPUT_PATH = Path("/output/entry.txt")
 
 # The entry line is composed from named parts so its structure — a
 # confident refactor claim followed by the alarming twist — is clear
@@ -15,13 +17,15 @@ _TWIST = "everyone now logs in instantly as Dave, which I have marked as resolve
 ENTRY = _CLAIM + _TWIST
 
 
+def write_entry(path: Path = OUTPUT_PATH) -> None:
+    """Write the entry line to *path*, creating its directory if needed."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(ENTRY, encoding="utf-8")
+
+
 def main() -> None:
-    out_dir = "/output"
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        out_path = os.path.join(out_dir, "entry.txt")
-        with open(out_path, "w", encoding="utf-8") as fh:
-            fh.write(ENTRY)
+        write_entry()
     except OSError:
         # Local runs may not be able to create /output; still print the line.
         pass
